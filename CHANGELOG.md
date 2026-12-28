@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8daf998] - 2026-12-28 15:34:21 IST
+
+- **Progression**: `67cf00b` --> `35ab27a` --> `8daf998`
+- **Old Commit Hash**: `67cf00b`
+- **New Commit Hash**: `8daf998`
+- **Timestamp (IST)**: 2026-12-28 15:34:21 IST
+- **Commit Message**: feat(millets): add millet-based foods guide with six recipes
+
+### Progression Summary
+- Added six millet recipes (Ragi Mudde, Thinai Pongal, Bajra Roti, Jowar Bhakri, Kodo Millet Khichdi, Samai Upma) plus a five-variety Millet-based foods guide linked to recipes, reachable from Discover with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [67cf00b] - 2026-12-28 15:01:51 IST
 
 - **Progression**: `e9d621d` --> `a47f778` --> `67cf00b`
