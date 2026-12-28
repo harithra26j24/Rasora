@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [35e8d53] - 2026-12-28 15:38:16 IST
+
+- **Progression**: `8daf998` --> `655068b` --> `35e8d53`
+- **Old Commit Hash**: `8daf998`
+- **New Commit Hash**: `35e8d53`
+- **Timestamp (IST)**: 2026-12-28 15:38:16 IST
+- **Commit Message**: feat(habits): add ancient food habits guide linked to recipes
+
+### Progression Summary
+- Added six ancient Indian food habits (coarse grains, overnight fermentation, sun-drying, seasonal eating, fasting offerings and cultured dairy) with rationale and links to real dishes, reachable from Methods with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [8daf998] - 2026-12-28 15:34:21 IST
 
 - **Progression**: `67cf00b` --> `35ab27a` --> `8daf998`
