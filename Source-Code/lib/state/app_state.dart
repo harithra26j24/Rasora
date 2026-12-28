@@ -9,6 +9,7 @@ class AppState extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   String _query = '';
   String? _regionFilter;
+  String? _stateFilter;
   bool _loaded = false;
 
   bool get isLoaded => _loaded;
@@ -16,6 +17,7 @@ class AppState extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   String get query => _query;
   String? get regionFilter => _regionFilter;
+  String? get stateFilter => _stateFilter;
 
   bool isFavourite(String id) => _favourites.contains(id);
 
@@ -53,8 +55,16 @@ class AppState extends ChangeNotifier {
   }
 
   void setRegionFilter(String? regionId) {
-    if (_regionFilter == regionId) return;
+    if (_regionFilter == regionId && _stateFilter == null) return;
     _regionFilter = regionId;
+    _stateFilter = null;
+    notifyListeners();
+  }
+
+  void setStateFilter(String? stateName) {
+    if (_stateFilter == stateName && _regionFilter == null) return;
+    _stateFilter = stateName;
+    _regionFilter = null;
     notifyListeners();
   }
 

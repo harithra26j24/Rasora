@@ -28,10 +28,14 @@ class DiscoverScreen extends StatelessWidget {
         final results = repository.search(
           state.query,
           regionId: state.regionFilter,
+          stateFilter: state.stateFilter,
         );
-        final showSpotlight =
-            state.query.trim().isEmpty && state.regionFilter == null;
+        final isUnfiltered =
+            state.query.trim().isEmpty &&
+            state.regionFilter == null &&
+            state.stateFilter == null;
         final spotlight = repository.dishOfTheDay(DateTime.now());
+        final tamilNaduCount = repository.dishesForState('Tamil Nadu').length;
 
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -68,20 +72,31 @@ class DiscoverScreen extends StatelessWidget {
                     height: 44,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: repository.regions.length + 1,
+                      itemCount: repository.regions.length + 2,
                       itemBuilder: (context, index) {
                         if (index == 0) {
                           return Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: RegionChip(
                               label: 'All India',
-                              selected: state.regionFilter == null,
+                              selected: isUnfiltered,
                               accent: Theme.of(context).colorScheme.primary,
                               onSelected: () => state.setRegionFilter(null),
                             ),
                           );
                         }
-                        final region = repository.regions[index - 1];
+                        if (index == 1) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: RegionChip(
+                              label: 'Tamil Nadu',
+                              selected: state.stateFilter == 'Tamil Nadu',
+                              accent: const Color(0xFF1F7A6C),
+                              onSelected: () => state.setStateFilter('Tamil Nadu'),
+                            ),
+                          );
+                        }
+                        final region = repository.regions[index - 2];
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: RegionChip(
@@ -94,7 +109,7 @@ class DiscoverScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  if (showSpotlight) ...<Widget>[
+                  if (isUnfiltered) ...<Widget>[
                     const SizedBox(height: 20),
                     _SpotlightCard(
                       dish: spotlight,
@@ -108,10 +123,15 @@ class DiscoverScreen extends StatelessWidget {
                         state,
                       ),
                     ),
+                    const SizedBox(height: 14),
+                    _TamilNaduSpotlight(
+                      count: tamilNaduCount,
+                      onOpen: () => state.setStateFilter('Tamil Nadu'),
+                    ),
                   ],
                   const SizedBox(height: 22),
                   Text(
-                    showSpotlight
+                    isUnfiltered
                         ? 'Explore the catalogue'
                         : '${results.length} ${results.length == 1 ? 'dish' : 'dishes'} found',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -242,6 +262,67 @@ class _SpotlightCard extends StatelessWidget {
             onPressed: onOpen,
             icon: const Icon(Icons.book_open_outlined),
             label: const Text('Read the story'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TamilNaduSpotlight extends StatelessWidget {
+  const _TamilNaduSpotlight({required this.count, required this.onOpen});
+
+  final int count;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    const accent = Color(0xFF1F7A6C);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: accent.withValues(alpha: 0.1),
+        border: Border.all(color: accent.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'FOCUS: TAMIL NADU',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'From Chettinad spice to filter coffee',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '$count famous dishes, including temple classics and Chennai favourites',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            onPressed: onOpen,
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Explore'),
           ),
         ],
       ),

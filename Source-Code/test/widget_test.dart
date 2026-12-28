@@ -35,4 +35,19 @@ void main() {
     expect(find.text('Ven Pongal'), findsOneWidget);
     expect(find.text('Butter Chicken'), findsNothing);
   });
+
+  testWidgets('Tamil Nadu spotlight filters to famous dishes', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Chettinad Chicken Curry'), findsOneWidget);
+    expect(find.text('Kumbakonam Filter Coffee'), findsOneWidget);
+    expect(find.text('Butter Chicken'), findsNothing);
+  });
 }

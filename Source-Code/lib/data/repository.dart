@@ -29,11 +29,25 @@ class RasoraRepository {
 
   Dish dishOfTheDay(DateTime date) => kDishes[date.day % kDishes.length];
 
-  List<Dish> search(String rawQuery, {String? regionId}) {
+  List<Dish> dishesForState(String stateName) => List<Dish>.unmodifiable(
+    kDishes.where(
+      (dish) => dish.tags.any(
+        (tag) => tag.toLowerCase() == stateName.toLowerCase(),
+      ),
+    ),
+  );
+
+  List<Dish> search(String rawQuery, {String? regionId, String? stateFilter}) {
     final query = rawQuery.trim().toLowerCase();
     return List<Dish>.unmodifiable(
       kDishes.where((dish) {
         if (regionId != null && dish.regionId != regionId) return false;
+        if (stateFilter != null &&
+            !dish.tags.any(
+              (tag) => tag.toLowerCase() == stateFilter.toLowerCase(),
+            )) {
+          return false;
+        }
         if (query.isEmpty) return true;
         final haystack = <String>[
           dish.name,
