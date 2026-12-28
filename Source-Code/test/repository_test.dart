@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/repository.dart';
 
 void main() {
@@ -34,5 +35,14 @@ void main() {
   test('dish of the day is deterministic', () {
     final date = DateTime(2026, 12, 28);
     expect(repository.dishOfTheDay(date).id, repository.dishOfTheDay(date).id);
+  });
+
+  test('every cooking method references real dishes', () {
+    for (final method in kMethods) {
+      expect(method.exampleDishIds, isNotEmpty);
+      for (final id in method.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
   });
 }

@@ -101,12 +101,12 @@ void main() {
     await state.setThemeMode(ThemeMode.dark);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.tap(find.byType(NavigationDestination).at(3));
     await tester.pumpAndSettle();
     expect(find.text('1 saved dish'), findsOneWidget);
     expect(find.text('Ven Pongal'), findsOneWidget);
 
-    await tester.tap(find.byType(NavigationDestination).at(3));
+    await tester.tap(find.byType(NavigationDestination).at(4));
     await tester.pumpAndSettle();
     expect(find.text('Dark'), findsOneWidget);
 
@@ -114,5 +114,24 @@ void main() {
     await reloaded.load();
     expect(reloaded.isFavourite('ven-pongal'), isTrue);
     expect(reloaded.themeMode, ThemeMode.dark);
+  });
+
+  testWidgets('methods screen lists ancient techniques and links to dishes', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ancient cooking methods'), findsOneWidget);
+    expect(find.text('Dum (sealed-pot cooking)'), findsOneWidget);
+    expect(find.text('Alkaline (khar) cooking'), findsOneWidget);
+
+    await tester.tap(find.text('Awadhi Dum Biryani'));
+    await tester.pumpAndSettle();
+    expect(find.text('The story'), findsOneWidget);
   });
 }

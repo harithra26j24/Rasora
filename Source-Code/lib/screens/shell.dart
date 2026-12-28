@@ -4,6 +4,7 @@ import '../data/repository.dart';
 import '../state/app_state.dart';
 import 'discover_screen.dart';
 import 'favourites_screen.dart';
+import 'methods_screen.dart';
 import 'regions_screen.dart';
 import 'settings_screen.dart';
 
@@ -23,6 +24,7 @@ class _ShellState extends State<Shell> {
   static const List<String> _titles = <String>[
     'Discover',
     'Regions',
+    'Methods',
     'Favourites',
     'Settings',
   ];
@@ -36,6 +38,7 @@ class _ShellState extends State<Shell> {
         children: <Widget>[
           DiscoverScreen(state: widget.state, repository: widget.repository),
           RegionsScreen(state: widget.state, repository: widget.repository),
+          MethodsScreen(state: widget.state, repository: widget.repository),
           FavouritesScreen(state: widget.state, repository: widget.repository),
           SettingsScreen(state: widget.state, repository: widget.repository),
         ],
@@ -61,6 +64,11 @@ class _ShellState extends State<Shell> {
                 icon: Icon(Icons.map_outlined),
                 selectedIcon: Icon(Icons.map),
                 label: 'Regions',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.local_fire_department_outlined),
+                selectedIcon: Icon(Icons.local_fire_department),
+                label: 'Methods',
               ),
               NavigationDestination(
                 icon: favouriteIcon(selected: false),
