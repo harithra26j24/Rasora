@@ -168,4 +168,18 @@ void main() {
     expect(find.text('Elaichi'), findsOneWidget);
     expect(find.text('Kasuri Methi'), findsOneWidget);
   });
+
+  testWidgets('healthy traditional foods guide opens from Discover', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Discover'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fermented & steamed'), findsOneWidget);
+    expect(find.text('Lentils, pulses & sattu'), findsOneWidget);
+  });
 }

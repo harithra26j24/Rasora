@@ -9,6 +9,7 @@ import '../widgets/dish_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/region_chip.dart';
 import 'dish_detail_screen.dart';
+import 'healthy_foods_screen.dart';
 
 class DiscoverScreen extends StatelessWidget {
   const DiscoverScreen({
@@ -127,6 +128,17 @@ class DiscoverScreen extends StatelessWidget {
                     _TamilNaduSpotlight(
                       count: tamilNaduCount,
                       onOpen: () => state.setStateFilter('Tamil Nadu'),
+                    ),
+                    const SizedBox(height: 14),
+                    _HealthySpotlight(
+                      onOpen: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => HealthyFoodsScreen(
+                            state: state,
+                            repository: repository,
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                   const SizedBox(height: 22),
@@ -323,6 +335,65 @@ class _TamilNaduSpotlight extends StatelessWidget {
             onPressed: onOpen,
             icon: const Icon(Icons.arrow_forward),
             label: const Text('Explore'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HealthySpotlight extends StatelessWidget {
+  const _HealthySpotlight({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = Color(0xFF2F855A);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: accent.withValues(alpha: 0.1),
+        border: Border.all(color: accent.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'HEALTHY TRADITIONAL FOODS',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Fermented, lentil-rich and light',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Everyday dishes built on greens, pulses, steaming and gentle spices.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            onPressed: onOpen,
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Discover'),
           ),
         ],
       ),
