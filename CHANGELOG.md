@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [13fda1d] - 2026-12-28 12:50:08 IST
+
+- **Progression**: `a66104e` --> `4bb119f` --> `13fda1d`
+- **Old Commit Hash**: `a66104e`
+- **New Commit Hash**: `13fda1d`
+- **Timestamp (IST)**: 2026-12-28 12:50:08 IST
+- **Commit Message**: docs: document Rasora build status and setup steps
+
+### Progression Summary
+- Updated root and Source-Code READMEs plus the implementation plan with the delivered 38-dish catalogue, Tamil Nadu spotlight, and honest note that Flutter SDK, screenshots and release builds remain blocked on this machine.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [a66104e] - 2026-12-28 12:48:09 IST
 
 - **Progression**: `ef9f726` --> `0a2d8be` --> `a66104e`
