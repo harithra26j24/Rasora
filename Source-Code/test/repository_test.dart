@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rasora/data/festivals.dart';
+import 'package:rasora/data/food_habits.dart';
 import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/millets.dart';
@@ -113,6 +114,15 @@ void main() {
     for (final variety in kMilletVarieties) {
       expect(variety.exampleDishIds, isNotEmpty);
       for (final id in variety.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every ancient food habit references real dishes', () {
+    for (final habit in kFoodHabits) {
+      expect(habit.exampleDishIds, isNotEmpty);
+      for (final id in habit.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }

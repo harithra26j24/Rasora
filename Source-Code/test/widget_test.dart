@@ -238,4 +238,20 @@ void main() {
     expect(find.text('Finger millet'), findsOneWidget);
     expect(find.text('Pearl millet'), findsOneWidget);
   });
+
+  testWidgets('ancient food habits guide opens from Methods', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore ancient food habits'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Overnight fermentation'), findsOneWidget);
+    expect(find.text('Sun-drying & lean-season storage'), findsOneWidget);
+  });
 }
