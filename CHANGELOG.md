@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0606f14] - 2026-12-28 14:40:29 IST
+
+- **Progression**: `b2b39a4` --> `f62543e` --> `0606f14`
+- **Old Commit Hash**: `b2b39a4`
+- **New Commit Hash**: `0606f14`
+- **Timestamp (IST)**: 2026-12-28 14:40:29 IST
+- **Commit Message**: feat(spices): add traditional spices guide linked to recipes
+
+### Progression Summary
+- Added thirteen traditional Indian spices with local names, origins, flavour notes, culinary roles and links to example dishes, reachable from the Methods tab with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [b2b39a4] - 2026-12-28 14:37:04 IST
 
 - **Progression**: `0bf627b` --> `22b3372` --> `b2b39a4`
