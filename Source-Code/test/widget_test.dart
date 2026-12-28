@@ -254,4 +254,18 @@ void main() {
     expect(find.text('Overnight fermentation'), findsOneWidget);
     expect(find.text('Sun-drying & lean-season storage'), findsOneWidget);
   });
+
+  testWidgets('traditional street foods guide opens from Discover', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Street foods'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Chaat & tangy water'), findsOneWidget);
+    expect(find.text('Mumbai & Gujarat stalls'), findsOneWidget);
+  });
 }

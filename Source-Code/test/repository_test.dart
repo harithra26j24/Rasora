@@ -7,6 +7,7 @@ import 'package:rasora/data/millets.dart';
 import 'package:rasora/data/regional_varieties.dart';
 import 'package:rasora/data/repository.dart';
 import 'package:rasora/data/spices.dart';
+import 'package:rasora/data/street_foods.dart';
 import 'package:rasora/data/sweets.dart';
 import 'package:rasora/data/village.dart';
 
@@ -123,6 +124,15 @@ void main() {
     for (final habit in kFoodHabits) {
       expect(habit.exampleDishIds, isNotEmpty);
       for (final id in habit.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every street food spot references real dishes', () {
+    for (final spot in kStreetFoodSpots) {
+      expect(spot.exampleDishIds, isNotEmpty);
+      for (final id in spot.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
