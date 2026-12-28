@@ -7,6 +7,7 @@ import '../models/dish.dart';
 import '../state/app_state.dart';
 import 'dish_detail_screen.dart';
 import 'food_habits_screen.dart';
+import 'preservation_screen.dart';
 import 'spices_screen.dart';
 import 'village_cooking_screen.dart';
 
@@ -165,6 +166,50 @@ class MethodsScreen extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.arrow_forward),
                   label: const Text('Explore ancient food habits'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'THE DRY PANTRY',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Drying, pickling, smoking and fermenting',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Learn how traditional preservation kept harvests safe through the lean months.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PreservationScreen(
+                        state: state,
+                        repository: repository,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('Learn food preservation methods'),
                 ),
               ],
             ),

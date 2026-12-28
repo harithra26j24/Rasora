@@ -268,4 +268,20 @@ void main() {
     expect(find.text('Chaat & tangy water'), findsOneWidget);
     expect(find.text('Mumbai & Gujarat stalls'), findsOneWidget);
   });
+
+  testWidgets('food preservation methods guide opens from Methods', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Learn food preservation methods'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sun-drying & dehydration'), findsOneWidget);
+    expect(find.text('Salt, chilli & oil pickling'), findsOneWidget);
+  });
 }

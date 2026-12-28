@@ -4,6 +4,7 @@ import 'package:rasora/data/food_habits.dart';
 import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/millets.dart';
+import 'package:rasora/data/preservation.dart';
 import 'package:rasora/data/regional_varieties.dart';
 import 'package:rasora/data/repository.dart';
 import 'package:rasora/data/spices.dart';
@@ -133,6 +134,15 @@ void main() {
     for (final spot in kStreetFoodSpots) {
       expect(spot.exampleDishIds, isNotEmpty);
       for (final id in spot.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every preservation method references real dishes', () {
+    for (final method in kPreservationMethods) {
+      expect(method.exampleDishIds, isNotEmpty);
+      for (final id in method.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
