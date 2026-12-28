@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ef9f726] - 2026-12-28 12:44:14 IST
+
+- **Progression**: `f05f136` --> `2f837f8` --> `ef9f726`
+- **Old Commit Hash**: `f05f136`
+- **New Commit Hash**: `ef9f726`
+- **Timestamp (IST)**: 2026-12-28 12:44:14 IST
+- **Commit Message**: feat(m5): build Favourites and Settings screens with offline persistence
+
+### Progression Summary
+- Added a Favourites screen backed by saved dishes, a Settings screen with light/dark/system theme selection, offline data explanation and clear-favourites confirmation, plus persistence tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [f05f136] - 2026-12-28 12:41:06 IST
 
 - **Progression**: `e730518` --> `f39a873` --> `f05f136`
