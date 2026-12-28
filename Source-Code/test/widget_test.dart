@@ -196,4 +196,18 @@ void main() {
     expect(find.text('Pongal & Makar Sankranti'), findsOneWidget);
     expect(find.text('Onam'), findsOneWidget);
   });
+
+  testWidgets('traditional sweets guide opens from Discover', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Traditional sweets'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reduced milk & fresh chhena'), findsOneWidget);
+    expect(find.text('Jaggery, rice & coconut'), findsOneWidget);
+  });
 }

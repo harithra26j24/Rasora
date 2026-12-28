@@ -11,6 +11,7 @@ import '../widgets/region_chip.dart';
 import 'dish_detail_screen.dart';
 import 'festivals_screen.dart';
 import 'healthy_foods_screen.dart';
+import 'sweets_screen.dart';
 
 class DiscoverScreen extends StatelessWidget {
   const DiscoverScreen({
@@ -112,20 +113,35 @@ class DiscoverScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: OutlinedButton.icon(
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => FestivalsScreen(
-                            state: state,
-                            repository: repository,
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => FestivalsScreen(
+                              state: state,
+                              repository: repository,
+                            ),
                           ),
                         ),
+                        icon: const Icon(Icons.celebration_outlined),
+                        label: const Text('Festival specials'),
                       ),
-                      icon: const Icon(Icons.celebration_outlined),
-                      label: const Text('Festival specials'),
-                    ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => SweetsScreen(
+                              state: state,
+                              repository: repository,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.cake_outlined),
+                        label: const Text('Traditional sweets'),
+                      ),
+                    ],
                   ),
                   if (isUnfiltered) ...<Widget>[
                     const SizedBox(height: 20),

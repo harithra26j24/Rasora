@@ -4,6 +4,7 @@ import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/repository.dart';
 import 'package:rasora/data/spices.dart';
+import 'package:rasora/data/sweets.dart';
 import 'package:rasora/data/village.dart';
 
 void main() {
@@ -81,6 +82,15 @@ void main() {
     for (final festival in kFestivals) {
       expect(festival.exampleDishIds, isNotEmpty);
       for (final id in festival.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every sweet tradition references real dishes', () {
+    for (final tradition in kSweetTraditions) {
+      expect(tradition.exampleDishIds, isNotEmpty);
+      for (final id in tradition.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
