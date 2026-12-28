@@ -182,4 +182,18 @@ void main() {
     expect(find.text('Fermented & steamed'), findsOneWidget);
     expect(find.text('Lentils, pulses & sattu'), findsOneWidget);
   });
+
+  testWidgets('festival specials guide opens from Discover', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Festival specials'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pongal & Makar Sankranti'), findsOneWidget);
+    expect(find.text('Onam'), findsOneWidget);
+  });
 }

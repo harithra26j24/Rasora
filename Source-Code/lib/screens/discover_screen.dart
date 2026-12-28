@@ -9,6 +9,7 @@ import '../widgets/dish_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/region_chip.dart';
 import 'dish_detail_screen.dart';
+import 'festivals_screen.dart';
 import 'healthy_foods_screen.dart';
 
 class DiscoverScreen extends StatelessWidget {
@@ -108,6 +109,22 @@ class DiscoverScreen extends StatelessWidget {
                           ),
                         );
                       },
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => FestivalsScreen(
+                            state: state,
+                            repository: repository,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.celebration_outlined),
+                      label: const Text('Festival specials'),
                     ),
                   ),
                   if (isUnfiltered) ...<Widget>[

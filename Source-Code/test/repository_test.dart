@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rasora/data/festivals.dart';
 import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/repository.dart';
@@ -71,6 +72,15 @@ void main() {
     for (final group in kHealthyGroups) {
       expect(group.exampleDishIds, isNotEmpty);
       for (final id in group.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every festival references real dishes', () {
+    for (final festival in kFestivals) {
+      expect(festival.exampleDishIds, isNotEmpty);
+      for (final id in festival.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
