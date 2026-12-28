@@ -19,5 +19,20 @@ void main() {
 
     expect(find.text('Discover'), findsWidgets);
     expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('DISH OF THE DAY'), findsOneWidget);
+  });
+
+  testWidgets('search filters the catalogue', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.enterText(find.byType(TextField), 'pongal');
+    await tester.pump();
+
+    expect(find.text('Ven Pongal'), findsOneWidget);
+    expect(find.text('Butter Chicken'), findsNothing);
   });
 }

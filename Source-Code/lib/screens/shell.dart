@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/repository.dart';
 import '../state/app_state.dart';
+import 'discover_screen.dart';
 
 class Shell extends StatefulWidget {
   const Shell({super.key, required this.state, required this.repository});
@@ -30,7 +31,8 @@ class _ShellState extends State<Shell> {
       body: IndexedStack(
         index: _index,
         children: <Widget>[
-          for (var i = 0; i < _titles.length; i++)
+          DiscoverScreen(state: widget.state, repository: widget.repository),
+          for (var i = 1; i < _titles.length; i++)
             Center(child: Text(_titles[i])),
         ],
       ),
