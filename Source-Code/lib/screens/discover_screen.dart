@@ -11,6 +11,7 @@ import '../widgets/region_chip.dart';
 import 'dish_detail_screen.dart';
 import 'festivals_screen.dart';
 import 'healthy_foods_screen.dart';
+import 'millets_screen.dart';
 import 'regional_varieties_screen.dart';
 import 'sweets_screen.dart';
 
@@ -118,6 +119,18 @@ class DiscoverScreen extends StatelessWidget {
                     spacing: 10,
                     runSpacing: 8,
                     children: <Widget>[
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => MilletsScreen(
+                              state: state,
+                              repository: repository,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.grain_outlined),
+                        label: const Text('Millet foods'),
+                      ),
                       OutlinedButton.icon(
                         onPressed: () => Navigator.of(context).push<void>(
                           MaterialPageRoute<void>(

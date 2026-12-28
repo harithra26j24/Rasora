@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rasora/data/festivals.dart';
 import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
+import 'package:rasora/data/millets.dart';
 import 'package:rasora/data/regional_varieties.dart';
 import 'package:rasora/data/repository.dart';
 import 'package:rasora/data/spices.dart';
@@ -104,6 +105,15 @@ void main() {
       for (final id in variety.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
         expect(repository.dishById(id)!.regionId, variety.regionId, reason: id);
+      }
+    }
+  });
+
+  test('every millet variety references real dishes', () {
+    for (final variety in kMilletVarieties) {
+      expect(variety.exampleDishIds, isNotEmpty);
+      for (final id in variety.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
   });
