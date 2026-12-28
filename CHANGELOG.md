@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [20f7ff2] - 2026-12-28 14:54:00 IST
+
+- **Progression**: `ae28ddb` --> `fec8c8b` --> `20f7ff2`
+- **Old Commit Hash**: `ae28ddb`
+- **New Commit Hash**: `20f7ff2`
+- **Timestamp (IST)**: 2026-12-28 14:54:00 IST
+- **Commit Message**: feat(festivals): add festival specials guide linked to recipes
+
+### Progression Summary
+- Added nine Indian festivals with seasonal context, food traditions and links to matching catalogue dishes, reachable from Discover with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [ae28ddb] - 2026-12-28 14:46:22 IST
 
 - **Progression**: `0606f14` --> `aaabccb` --> `ae28ddb`
