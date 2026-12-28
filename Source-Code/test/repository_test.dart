@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rasora/data/festivals.dart';
 import 'package:rasora/data/healthy.dart';
 import 'package:rasora/data/methods.dart';
+import 'package:rasora/data/regional_varieties.dart';
 import 'package:rasora/data/repository.dart';
 import 'package:rasora/data/spices.dart';
 import 'package:rasora/data/sweets.dart';
@@ -92,6 +93,17 @@ void main() {
       expect(tradition.exampleDishIds, isNotEmpty);
       for (final id in tradition.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every regional variety references a real region and real dishes', () {
+    for (final variety in kRegionalVarieties) {
+      expect(repository.regionById(variety.regionId), isNotNull, reason: variety.regionId);
+      expect(variety.exampleDishIds, isNotEmpty);
+      for (final id in variety.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+        expect(repository.dishById(id)!.regionId, variety.regionId, reason: id);
       }
     }
   });

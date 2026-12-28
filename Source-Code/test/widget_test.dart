@@ -210,4 +210,18 @@ void main() {
     expect(find.text('Reduced milk & fresh chhena'), findsOneWidget);
     expect(find.text('Jaggery, rice & coconut'), findsOneWidget);
   });
+
+  testWidgets('regional varieties guide opens from Discover', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Regional varieties'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Staple: Wheat, chickpeas and winter greens'), findsOneWidget);
+    expect(find.text('Staple: Rice, lentils, coconut'), findsOneWidget);
+  });
 }
