@@ -134,4 +134,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('The story'), findsOneWidget);
   });
+
+  testWidgets('village kitchens screen opens from methods', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore village-style cooking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Village-style cooking'), findsOneWidget);
+    expect(find.text('The chulha and woodsmoke'), findsOneWidget);
+    expect(find.text('Clay pots, ash and pit heat'), findsOneWidget);
+  });
 }

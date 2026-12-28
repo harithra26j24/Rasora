@@ -6,6 +6,7 @@ import '../models/cooking_method.dart';
 import '../models/dish.dart';
 import '../state/app_state.dart';
 import 'dish_detail_screen.dart';
+import 'village_cooking_screen.dart';
 
 class MethodsScreen extends StatelessWidget {
   const MethodsScreen({
@@ -36,6 +37,50 @@ class MethodsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'VILLAGE KITCHENS',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Chulha, clay, ash and forage',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Explore how rural hearths, seasonal foraging and communal feasts shape everyday Indian food.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => VillageCookingScreen(
+                        state: state,
+                        repository: repository,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('Explore village-style cooking'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         for (final method in kMethods) ...<Widget>[
           _MethodCard(
             method: method,
