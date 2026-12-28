@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9e80a93] - 2026-12-28 15:58:35 IST
+
+- **Progression**: `d89304a` --> `c13f9f1` --> `9e80a93`
+- **Old Commit Hash**: `d89304a`
+- **New Commit Hash**: `9e80a93`
+- **Timestamp (IST)**: 2026-12-28 15:58:35 IST
+- **Commit Message**: feat(preservation): add food preservation methods guide with three recipes
+
+### Progression Summary
+- Added Urad Papad, Avakaya and Gongura Pickle plus a six-method Food preservation methods guide (sun-drying, pickling, fermentation, smoking, reduction, syrup) linked to recipes, reachable from Methods with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [d89304a] - 2026-12-28 15:45:46 IST
 
 - **Progression**: `35e8d53` --> `490b20f` --> `d89304a`
