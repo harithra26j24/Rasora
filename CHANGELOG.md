@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [67cf00b] - 2026-12-28 15:01:51 IST
+
+- **Progression**: `e9d621d` --> `a47f778` --> `67cf00b`
+- **Old Commit Hash**: `e9d621d`
+- **New Commit Hash**: `67cf00b`
+- **Timestamp (IST)**: 2026-12-28 15:01:51 IST
+- **Commit Message**: feat(regions): add regional food varieties comparison guide
+
+### Progression Summary
+- Added a seven-region comparison guide covering staple grains, cooking fats and signature spices with links to matching dishes and regions, reachable from Discover with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [e9d621d] - 2026-12-28 14:57:28 IST
 
 - **Progression**: `20f7ff2` --> `99c4596` --> `e9d621d`
