@@ -60,7 +60,8 @@ Source-Code/
 | M6 | Polish, responsive refinements, widget tests, final data pass | `06-final.png` | `flutter analyze`, `flutter test` |
 
 ## Verification status and risks
-- **Blocked:** Flutter SDK is absent; the 1.87 GB Windows stable archive (3.50.4) downloads at ~240 KB/s on this machine. `flutter analyze`, `flutter test`, `flutter run`, Chrome screenshots, and APK/AAB builds cannot be executed until Flutter is installed. All commands will be reported as blocked, never as passing.
+- **Blocked:** Flutter SDK is absent; the 1.87 GB Windows stable archive (3.50.4) downloads at ~240 KB/s on this machine. `flutter analyze`, `flutter test`, `flutter run`, Chrome screenshots, and APK/AAB builds cannot be executed until Flutter is installed. All commands are reported as blocked, never as passing.
 - **Privacy:** The bundled keylogger is not started and no keylogger logs are included in changelog entries.
-- **Remote:** `origin` points to the Common-Template repo; `rasora` points to `harithra26j24/Rasora.git`. Confirm the push target before any push.
+- **Remote:** `app-main` tracks `rasora/main` (`https://github.com/harithra26j24/Rasora.git`); all checkpoints are pushed there. `origin` still points to Common-Template.
+- **Delivered:** 38 dishes across 7 regions (12 tagged Tamil Nadu with a dedicated spotlight and state filter), 6 widget tests and 3 repository unit tests written; M1–M6 source complete.
 - **Imagery:** Offline-first and license-safe, so no external food photos; the visual design relies on Material 3 colour, typography, and motif accents.
