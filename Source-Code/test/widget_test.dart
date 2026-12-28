@@ -151,4 +151,21 @@ void main() {
     expect(find.text('The chulha and woodsmoke'), findsOneWidget);
     expect(find.text('Clay pots, ash and pit heat'), findsOneWidget);
   });
+
+  testWidgets('traditional spices screen opens from methods', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Learn about traditional spices'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Traditional spices').first, findsOneWidget);
+    expect(find.text('Elaichi'), findsOneWidget);
+    expect(find.text('Kasuri Methi'), findsOneWidget);
+  });
 }

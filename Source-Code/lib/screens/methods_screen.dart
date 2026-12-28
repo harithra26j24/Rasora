@@ -6,6 +6,7 @@ import '../models/cooking_method.dart';
 import '../models/dish.dart';
 import '../state/app_state.dart';
 import 'dish_detail_screen.dart';
+import 'spices_screen.dart';
 import 'village_cooking_screen.dart';
 
 class MethodsScreen extends StatelessWidget {
@@ -75,6 +76,50 @@ class MethodsScreen extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.arrow_forward),
                   label: const Text('Explore village-style cooking'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'THE SPICE RACK',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Cardamom, cumin, turmeric and more',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Learn the origins, flavours and traditional roles of thirteen essential Indian spices.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SpicesScreen(
+                        state: state,
+                        repository: repository,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('Learn about traditional spices'),
                 ),
               ],
             ),

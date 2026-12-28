@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rasora/data/methods.dart';
 import 'package:rasora/data/repository.dart';
+import 'package:rasora/data/spices.dart';
 import 'package:rasora/data/village.dart';
 
 void main() {
@@ -51,6 +52,15 @@ void main() {
     for (final tradition in kVillageTraditions) {
       expect(tradition.exampleDishIds, isNotEmpty);
       for (final id in tradition.exampleDishIds) {
+        expect(repository.dishById(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  test('every spice references real dishes', () {
+    for (final spice in kSpices) {
+      expect(spice.exampleDishIds, isNotEmpty);
+      for (final id in spice.exampleDishIds) {
         expect(repository.dishById(id), isNotNull, reason: id);
       }
     }
