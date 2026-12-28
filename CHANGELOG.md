@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b2b39a4] - 2026-12-28 14:37:04 IST
+
+- **Progression**: `0bf627b` --> `22b3372` --> `b2b39a4`
+- **Old Commit Hash**: `0bf627b`
+- **New Commit Hash**: `b2b39a4`
+- **Timestamp (IST)**: 2026-12-28 14:37:04 IST
+- **Commit Message**: feat(village): add village-style cooking traditions and dish links
+
+### Progression Summary
+- Added six village-kitchen traditions covering the chulha, clay and ash heat, seasonal foraging, preservation, everyday grain-and-pulse meals and communal feasts, each linked to catalogue dishes, reachable from the Methods tab with integrity and widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [0bf627b] - 2026-12-28 14:33:25 IST
 
 - **Progression**: `13fda1d` --> `b08961a` --> `0bf627b`
