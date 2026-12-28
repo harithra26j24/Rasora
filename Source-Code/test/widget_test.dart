@@ -50,4 +50,25 @@ void main() {
     expect(find.text('Kumbakonam Filter Coffee'), findsOneWidget);
     expect(find.text('Butter Chicken'), findsNothing);
   });
+
+  testWidgets('dish detail shows story, ingredients and saves favourite', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.text('Butter Chicken').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('The story'), findsOneWidget);
+    expect(find.text('Ingredients'), findsOneWidget);
+    expect(find.text('Save to favourites'), findsOneWidget);
+
+    await tester.tap(find.text('Save to favourites'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Saved to favourites'), findsOneWidget);
+    expect(state.isFavourite('butter-chicken'), isTrue);
+  });
 }
