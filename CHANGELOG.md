@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0bf627b] - 2026-12-28 14:33:25 IST
+
+- **Progression**: `13fda1d` --> `b08961a` --> `0bf627b`
+- **Old Commit Hash**: `13fda1d`
+- **New Commit Hash**: `0bf627b`
+- **Timestamp (IST)**: 2026-12-28 14:33:25 IST
+- **Commit Message**: feat(methods): add ancient cooking methods tab with dish links
+
+### Progression Summary
+- Added CookingMethod model and ten documented traditional techniques (tandoor, dum, pit/ember, steaming, fermentation, stone grinding, clay simmering, tadka, khar and milk reduction), a Methods tab linking each to real dishes, and integrity/widget tests.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [13fda1d] - 2026-12-28 12:50:08 IST
 
 - **Progression**: `a66104e` --> `4bb119f` --> `13fda1d`
