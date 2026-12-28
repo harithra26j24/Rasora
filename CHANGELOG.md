@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e730518] - 2026-12-28 12:36:42 IST
+
+- **Progression**: `768e3ea` --> `7fdef7a` --> `e730518`
+- **Old Commit Hash**: `768e3ea`
+- **New Commit Hash**: `e730518`
+- **Timestamp (IST)**: 2026-12-28 12:36:42 IST
+- **Commit Message**: feat(m3): build dish detail screen with story and method
+
+### Progression Summary
+- Replaced the dish detail stub with a scrollable screen showing a themed hero, dietary and timing badges, cultural story, ingredients, numbered method steps, tags and a persisted favourite toggle.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [768e3ea] - 2026-12-28 12:33:04 IST
 
 - **Progression**: `9468a6b` --> `9744d9b` --> `768e3ea`
