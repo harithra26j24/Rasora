@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e95b16] - 2026-12-28 11:12:17 IST
+
+- **Progression**: `a0d8147` --> `27d406f` --> `5e95b16`
+- **Old Commit Hash**: `a0d8147`
+- **New Commit Hash**: `5e95b16`
+- **Timestamp (IST)**: 2026-12-28 11:12:17 IST
+- **Commit Message**: feat(m1): add data models, offline catalogue, theme and nav shell
+
+### Progression Summary
+- Added Dish and Region models with 29 traditional Indian dishes across 7 regions, an offline repository, shared_preferences-backed AppState, Material 3 light/dark theme and a four-destination bottom navigation shell.
+
+### Keylogger Report
+- Keylogger intentionally not started for this session; no keystroke logs were recorded.
+- The bundled keylogger binary and existing session logs are excluded from commits.
+- Keylogger Report is replaced by this explicit privacy note, never fabricated.
+
+---
 ## [a0d8147] - 2026-12-28 11:05:11 IST
 
 - **Progression**: `1c526d5` --> `2a1273d` --> `a0d8147`
