@@ -71,4 +71,22 @@ void main() {
     expect(find.text('Saved to favourites'), findsOneWidget);
     expect(state.isFavourite('butter-chicken'), isTrue);
   });
+
+  testWidgets('regions screen opens a region with signature dishes', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await tester.pumpAndSettle();
+
+    expect(find.text('India by region'), findsOneWidget);
+    await tester.tap(find.text('South India').first);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Signature dishes'), findsOneWidget);
+    expect(find.text('Masala Dosa'), findsWidgets);
+  });
 }
