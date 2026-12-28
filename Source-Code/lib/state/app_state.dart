@@ -40,6 +40,13 @@ class AppState extends ChangeNotifier {
     await prefs.setStringList(_favouritesKey, _favourites.toList()..sort());
   }
 
+  Future<void> clearFavourites() async {
+    _favourites.clear();
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_favouritesKey);
+  }
+
   Future<void> setThemeMode(ThemeMode mode) async {
     if (_themeMode == mode) return;
     _themeMode = mode;

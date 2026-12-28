@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/repository.dart';
 import '../state/app_state.dart';
 import 'discover_screen.dart';
+import 'favourites_screen.dart';
 import 'regions_screen.dart';
+import 'settings_screen.dart';
 
 class Shell extends StatefulWidget {
   const Shell({super.key, required this.state, required this.repository});
@@ -34,8 +36,8 @@ class _ShellState extends State<Shell> {
         children: <Widget>[
           DiscoverScreen(state: widget.state, repository: widget.repository),
           RegionsScreen(state: widget.state, repository: widget.repository),
-          for (var i = 2; i < _titles.length; i++)
-            Center(child: Text(_titles[i])),
+          FavouritesScreen(state: widget.state, repository: widget.repository),
+          SettingsScreen(state: widget.state, repository: widget.repository),
         ],
       ),
       bottomNavigationBar: NavigationBar(

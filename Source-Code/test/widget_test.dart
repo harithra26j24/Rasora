@@ -89,4 +89,30 @@ void main() {
     expect(find.textContaining('Signature dishes'), findsOneWidget);
     expect(find.text('Masala Dosa'), findsWidgets);
   });
+
+  testWidgets('favourites and theme settings persist in AppState', (WidgetTester tester) async {
+    final state = AppState();
+    await state.load();
+    await tester.pumpWidget(
+      RasoraApp(state: state, repository: const RasoraRepository()),
+    );
+
+    await state.toggleFavourite('ven-pongal');
+    await state.setThemeMode(ThemeMode.dark);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    expect(find.text('1 saved dish'), findsOneWidget);
+    expect(find.text('Ven Pongal'), findsOneWidget);
+
+    await tester.tap(find.byType(NavigationDestination).at(3));
+    await tester.pumpAndSettle();
+    expect(find.text('Dark'), findsOneWidget);
+
+    final reloaded = AppState();
+    await reloaded.load();
+    expect(reloaded.isFavourite('ven-pongal'), isTrue);
+    expect(reloaded.themeMode, ThemeMode.dark);
+  });
 }
