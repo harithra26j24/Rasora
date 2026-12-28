@@ -51,11 +51,13 @@ class DishDetailScreen extends StatelessWidget {
                   ),
                 ),
                 alignment: Alignment.center,
-                child: Text(
-                  dish.name.substring(0, 1),
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    color: dish.accent,
-                    fontWeight: FontWeight.bold,
+                child: ExcludeSemantics(
+                  child: Text(
+                    dish.name.substring(0, 1),
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                      color: dish.accent,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
@@ -97,9 +99,12 @@ class DishDetailScreen extends StatelessWidget {
                         icon: Icons.schedule_outlined,
                         label: '${dish.prepMinutes} min',
                       ),
-                      _InfoChip(
-                        icon: Icons.local_fire_department_outlined,
-                        label: 'Spice ${dish.spiceLevel}/3',
+                      Semantics(
+                        label: 'Spice level ${dish.spiceLevel} of 3',
+                        child: _InfoChip(
+                          icon: Icons.local_fire_department_outlined,
+                          label: 'Spice ${dish.spiceLevel}/3',
+                        ),
                       ),
                       _InfoChip(
                         icon: Icons.category_outlined,

@@ -40,12 +40,14 @@ class DishCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      dish.name.substring(0, 1),
-                      style: TextStyle(
-                        color: dish.accent,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+                    child: ExcludeSemantics(
+                      child: Text(
+                        dish.name.substring(0, 1),
+                        style: TextStyle(
+                          color: dish.accent,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
                       ),
                     ),
                   ),

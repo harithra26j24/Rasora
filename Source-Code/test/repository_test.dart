@@ -1,0 +1,38 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rasora/data/repository.dart';
+
+void main() {
+  const repository = RasoraRepository();
+
+  test('catalogue has unique ids and valid region references', () {
+    final dishes = repository.dishes;
+    expect(dishes.length, greaterThan(30));
+    expect(
+      dishes.map((dish) => dish.id).toSet().length,
+      dishes.length,
+    );
+    for (final dish in dishes) {
+      expect(repository.regionById(dish.regionId), isNotNull);
+      expect(dish.ingredients, isNotEmpty);
+      expect(dish.steps, isNotEmpty);
+    }
+  });
+
+  test('search supports keywords, region and state filters', () {
+    expect(repository.search('chettinad').length, greaterThan(0));
+    expect(
+      repository.search('', regionId: 'north').every(
+        (dish) => dish.regionId == 'north',
+      ),
+      isTrue,
+    );
+    final tamilNadu = repository.search('', stateFilter: 'Tamil Nadu');
+    expect(tamilNadu.length, repository.dishesForState('Tamil Nadu').length);
+    expect(tamilNadu.every((dish) => dish.tags.contains('Tamil Nadu')), isTrue);
+  });
+
+  test('dish of the day is deterministic', () {
+    final date = DateTime(2026, 12, 28);
+    expect(repository.dishOfTheDay(date).id, repository.dishOfTheDay(date).id);
+  });
+}

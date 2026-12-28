@@ -40,31 +40,41 @@ class _ShellState extends State<Shell> {
           SettingsScreen(state: widget.state, repository: widget.repository),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
-        destinations: const <NavigationDestination>[
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Discover',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map),
-            label: 'Regions',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Favourites',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-        ],
+      bottomNavigationBar: ListenableBuilder(
+        listenable: widget.state,
+        builder: (context, _) {
+          final count = widget.state.favourites.length;
+          Widget favouriteIcon({required bool selected}) {
+            final icon = Icon(selected ? Icons.favorite : Icons.favorite_border);
+            return count == 0 ? icon : Badge(label: Text('$count'), child: icon);
+          }
+          return NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (index) => setState(() => _index = index),
+            destinations: <NavigationDestination>[
+              const NavigationDestination(
+                icon: Icon(Icons.explore_outlined),
+                selectedIcon: Icon(Icons.explore),
+                label: 'Discover',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.map_outlined),
+                selectedIcon: Icon(Icons.map),
+                label: 'Regions',
+              ),
+              NavigationDestination(
+                icon: favouriteIcon(selected: false),
+                selectedIcon: favouriteIcon(selected: true),
+                label: 'Favourites',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings),
+                label: 'Settings',
+              ),
+            ],
+          );
+        },
       ),
     );
   }
