@@ -13,6 +13,15 @@ Rasora is an offline-first catalogue of 38 traditional Indian dishes across 7 re
 | `apk/` | Release `.apk` / `.aab` copied here at the end. Generated, never hand-edited. |
 | `assets/` | Screenshots in `assets/screenshots/`. |
 
+## Download APK (Android)
+
+The release APK is built on GitHub Actions (`.github/workflows/build-apk.yml`):
+
+- Releases page: https://github.com/harithra26j24/Rasora/releases/tag/rasora-apk
+- Actions runs: https://github.com/harithra26j24/Rasora/actions/workflows/build-apk.yml
+
+Download `rasora-1.0.0.apk` from the release assets and install it on an Android device.
+
 ## Build status
 
-Flutter SDK, Python and adb were unavailable in this environment. Source code, unit/widget tests, changelog progression and pushes are complete; `flutter analyze`, `flutter test`, Chrome screenshots and APK/AAB builds remain to be run on a machine with Flutter installed. The bundled keylogger was intentionally not started.
+Local APK builds are not run in this environment because Flutter and Android SDK are absent. APKs are built via GitHub Actions on push to `main` or manual workflow dispatch. The bundled keylogger was intentionally not started.
