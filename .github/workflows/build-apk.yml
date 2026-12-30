@@ -1,0 +1,56 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.4"
+          cache: true
+
+      - name: Install dependencies
+        working-directory: Source-Code
+        run: flutter pub get
+
+      - name: Generate Android project scaffold
+        working-directory: Source-Code
+        run: flutter create . --project-name rasora --org com.example --platforms=android
+
+      - name: Build release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Copy APK for release
+        run: cp Source-Code/build/app/outputs/flutter-apk/app-release.apk rasora-1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rasora-apk
+          path: rasora-1.0.0.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rasora-apk
+          release_name: Rasora 1.0.0 APK (Latest)
+          body: "Release APK built from commit ${{ github.sha }}."
+          files: rasora-1.0.0.apk
+          overwrite_files: true
+          make_latest: true
