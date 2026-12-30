@@ -50,7 +50,7 @@ const List<VillageTradition> kVillageTraditions = <VillageTradition>[
       'sundal',
       'dal-baati-churma',
     ],
-    icon: Icons.sunny_outlined,
+    icon: Icons.wb_sunny_outlined,
   ),
   VillageTradition(
     id: 'grain-pulse',

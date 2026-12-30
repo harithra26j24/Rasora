@@ -122,7 +122,7 @@ const List<CookingMethod> kMethods = <CookingMethod>[
     howItWorks:
         'The alkaline liquid is steeped with raw papaya, green banana or pulses to soften fibres, deepen colour and create a distinctive earthy, gently bitter flavour.',
     exampleDishIds: <String>['assamese-khar'],
-    icon: Icons.chemistry_outlined,
+    icon: Icons.science_outlined,
   ),
   CookingMethod(
     id: 'milk-reduction',

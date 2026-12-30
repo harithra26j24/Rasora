@@ -234,9 +234,10 @@ class MethodsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-      ),
+      ],
     );
   }
+
   static List<Dish> _resolveDishes(
     RasoraRepository repository,
     List<String> ids,

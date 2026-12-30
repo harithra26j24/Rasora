@@ -344,7 +344,7 @@ class _SpotlightCard extends StatelessWidget {
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: onOpen,
-            icon: const Icon(Icons.book_open_outlined),
+            icon: const Icon(Icons.menu_book_outlined),
             label: const Text('Read the story'),
           ),
         ],

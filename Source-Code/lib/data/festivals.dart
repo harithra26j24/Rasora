@@ -11,7 +11,7 @@ const List<Festival> kFestivals = <Festival>[
     traditions:
         'Families boil the season’s first rice with milk and jaggery in a decorated pot until it overflows, then share Ven Pongal with sambar and chutney. Temple Sundal and milk sweets such as Palkova are distributed to neighbours.',
     exampleDishIds: <String>['ven-pongal', 'sundal', 'palkova'],
-    icon: Icons.sunny_outlined,
+    icon: Icons.wb_sunny_outlined,
   ),
   Festival(
     id: 'onam',

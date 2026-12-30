@@ -34,7 +34,7 @@ const List<MilletVariety> kMilletVarieties = <MilletVariety>[
     story:
         'Bajra thrives in arid north-western fields and is the classic winter grain of the Thar region. Warm bajra roti brushed with ghee is traditionally paired with mustard greens.',
     exampleDishIds: <String>['bajra-roti'],
-    icon: Icons.sunny_outlined,
+    icon: Icons.wb_sunny_outlined,
   ),
   MilletVariety(
     id: 'sorghum',

@@ -38,6 +38,22 @@ jobs:
         working-directory: Source-Code
         run: flutter create . --project-name rasora --org com.example --platforms=android
 
+      - name: Validate icon names
+        working-directory: Source-Code
+        run: |
+          ICONS_DART="$FLUTTER_ROOT/packages/flutter/lib/src/material/icons.dart"
+          missing=0
+          for icon in $(grep -rhoE 'Icons\.[A-Za-z0-9_]+' lib | sed 's/Icons\.//' | sort -u); do
+            if ! grep -q "static const IconData $icon = " "$ICONS_DART"; then
+              echo "Invalid icon: Icons.$icon" >> build.log
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then
+            cat build.log
+            exit 1
+          fi
+
       - name: Build release APK
         working-directory: Source-Code
         run: |
@@ -54,6 +70,15 @@ jobs:
 
       - name: Copy APK for release
         run: cp Source-Code/build/app/outputs/flutter-apk/app-release.apk rasora-1.0.0.apk
+
+      - name: Close resolved build failure issues
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --repo ${{ github.repository }} --state open --limit 20 --json number,title --jq '.[] | select(.title | startswith("CI APK build failure")) | .number'); do
+            gh issue close "$n" --repo ${{ github.repository }} --comment "Resolved by workflow run ${{ github.run_number }}."
+          done
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
