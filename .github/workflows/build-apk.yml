@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build:
@@ -39,7 +40,17 @@ jobs:
 
       - name: Build release APK
         working-directory: Source-Code
-        run: flutter build apk --release
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee build.log
+
+      - name: Report build failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n 200 Source-Code/build.log > failure.txt || echo "No build.log produced" > failure.txt
+          gh issue create --repo ${{ github.repository }} --title "CI APK build failure (run ${{ github.run_number }})" --body-file failure.txt
 
       - name: Copy APK for release
         run: cp Source-Code/build/app/outputs/flutter-apk/app-release.apk rasora-1.0.0.apk
